@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mssql-jobwatch"
+version = "0.1.0"
+description = "Find SQL Server Agent jobs that failed, hang or silently stopped running"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Oleksandr Neznamov" }]
+keywords = ["sql-server", "sql-agent", "monitoring", "msdb", "dba"]
+dependencies = ["pymssql>=2.3", "tomli>=2; python_version < '3.11'"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+mssql-jobwatch = "jobwatch.cli:main"
+
+[project.urls]
+Source = "https://github.com/oneznamov/mssql-jobwatch"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

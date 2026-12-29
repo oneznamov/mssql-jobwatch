@@ -1,0 +1,13 @@
+# Jobs that are not worth an alert. Patterns: * matches anything, case is ignored.
+ignore = ["syspolicy_purge_history", "test *"]
+
+[defaults]
+slow_factor = 3          # running 3 times longer than the median successful run...
+slow_min_minutes = 10    # ...and for at least 10 minutes
+
+# How often a job must succeed. This finds jobs that nobody noticed had stopped.
+[jobs."Daily *"]
+max_age_hours = 26
+
+[jobs."Weekly sales import"]
+max_age_hours = 170
